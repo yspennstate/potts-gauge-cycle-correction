@@ -1,0 +1,646 @@
+\documentclass[11pt]{amsart}
+\pdfgentounicode=1
+
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[margin=1.14in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,array,booktabs,longtable}
+\usepackage{tikz}
+\usepackage[unicode,pdfborder={0 0 0}]{hyperref}
+\hypersetup{pdftitle={The first cycle correction to the Potts gauge transition},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\sgn}{sgn}
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{1.6em}
+\title[The first cycle correction to the Potts gauge transition]{The first cycle correction to the Potts gauge transition}
+\author{Yitzchak Shmalo}
+\makeatletter
+\def\@settitle{\begin{center}\bfseries\Large\@title\end{center}}
+\renewcommand{\section}{\@startsection{section}{1}\z@{1.6\linespacing\@plus.5\linespacing}{.8\linespacing}{\normalfont\large\bfseries\centering}}
+\makeatother
+
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work carried out in research partnership with Axia through the BRAG Research Partnership.}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We compute the first correction to the critical inverse temperature of the cyclic Potts lattice gauge model in every dimension and degree covered by the large-$q$ transition theorem. For interactions on $k$-cells of $\Z^d$, the correction to $(k/d)\log q$ is asymptotic to $q^{-(d-k)/d}$. We sum the independent-cell contribution exactly and identify the first term missed by that approximation. It comes from the boundary of a single cube in one of the two phases. A sharp rank inequality singles out this support over every field. Using the contour estimate of the earlier transition preprint, we also obtain expansions to each fixed order in $q^{-1/d}$, with coefficients periodic in the integer $q$. For an explicit $\tau>0$, truncation at $\lfloor q^\tau\rfloor$ has error at most $\exp(-c_d q^\tau\log q)$.
+\end{abstract}
+\maketitle
+\pagestyle{plain}
+
+\section{Introduction}\label{sec:results}
+
+\leavevmode\phantomsection\label{n:model}Fix integers $d\ge3$, $2\le k<d$ and $q\ge2$. Give the cells of the unit cubical lattice $\Z^d$ their coordinate orientations. A spin field $\sigma$ takes values in $\Z/q\Z$ on the $(k-1)$-cells. In a box its weight at inverse temperature $\beta$ is
+\[
+ \exp\!\left(\beta\sum_f {\bf1}_{\{(\mathrm d\sigma)(f)=0\}}\right),
+\]
+where $f$ runs over the $k$-cells of the box and $\mathrm d$ is the cellular coboundary. We use free boundary conditions. \leavevmode\phantomsection\label{n:critical}Write $\beta_c$ for the large-$q$ transition point of \cite{AP}. The results here use that preprint's phase estimates. We specify the input in Section~\ref{sec:local}.
+
+\leavevmode\phantomsection\label{n:ab}Put $a=k/d$, $b=1-a$. The question in \cite[Section 9, Question 2]{AP} asks for the next term after $a\log q$ when $d\ne 2k$. The first approximation we shall need is
+\begin{equation}\label{eq:independent}
+ \beta_0=a\log q+\log\frac{1-q^{-1}}{1-q^{-b}} .
+\end{equation}
+It is the temperature obtained by treating the rare cells in each phase as independent. A cancellation in passing back from the logarithm of the activity to $\beta$ is important here.
+
+\leavevmode\phantomsection\label{n:power}For $1\le j<d$ define
+\[
+ h_j=2j+1-\frac{2j(j+1)}{d}
+     =1+\frac{2j(d-j-1)}{d},
+ \qquad J=\max\{k,d-k\}.
+\]
+
+\begin{theorem}\label{thm:main}
+\leavevmode\phantomsection\label{n:sign}As $q$ tends to infinity through the integers, with $d$ and $k$ fixed, for $d\ne2k$ we have
+\begin{equation}\label{eq:main}
+ \beta_c=\beta_0+
+ \sgn(2k-d)\,\frac{d-J}{J+1}\,q^{-h_J}
+ +O_d\big(q^{-h_J-1/d}\big).
+\end{equation}
+When $d=2k$, $\beta_c=\beta_0=\log(1+\sqrt q)$ exactly for all sufficiently large $q$. In either case
+\[
+ \beta_c-\frac{k}{d}\log q\ \sim\ q^{-(d-k)/d}.
+\]
+\end{theorem}
+
+Thus independent cells give the leading shift, while cycles raise the temperature parameter $\beta_c$ if $2k>d$ and lower it if $2k<d$. For example, when $(d,k)=(3,2)$ the expansion starts with
+\[
+ \beta_c=\tfrac23\log q+q^{-1/3}+\tfrac12q^{-2/3}
+             -\tfrac13q^{-1}+O(q^{-4/3}).
+\]
+Here the logarithm in \eqref{eq:independent} contributes $-2/3$ at order $q^{-1}$, and the six faces of a cube contribute $1/3$. In dimension five the corrections to $\beta_0$ for $k=2$ and $k=3$ have respective leading terms $-\tfrac12 q^{-11/5}$ and $\tfrac12 q^{-11/5}$.
+
+\begin{theorem}\label{thm:orders}
+\leavevmode\phantomsection\label{n:coeff}For each $L\ge1$ there are computable periodic functions $c_1,\ldots,c_L$ of the integer $q$ with rational values such that
+\begin{equation}\label{eq:series}
+ \beta_c=a\log q+\sum_{\ell=1}^L c_\ell(q)q^{-\ell/d}
+                   + O_{d,L}\big(q^{-(L+1)/d}\big).
+\end{equation}
+The coefficients through any given order agree for all larger truncations.
+\end{theorem}
+
+The period may depend on the order. The theorem asserts neither a nonconstant coefficient nor convergence of the series. The proof uses only finite integer matrices after fixing the order. Theorem~\ref{thm:uniform} gives a bound when the order grows with $q$. Here $\sim$ means that the ratio tends to one. Subscripts on $O$ list parameters on which the constant may depend. Thresholds for $q$ may depend on the fixed dimensions and on any fixed truncation order.
+
+The proof starts with the geometry in Figure~\ref{fig:cycle}. Section~\ref{sec:rank} proves that these boundaries minimize the cost of a dependence. Section~\ref{sec:local} reduces each phase to a finite calculation near one cell. Section~\ref{sec:correction} identifies the leading cycle contribution, and Sections~\ref{sec:series} and \ref{sec:uniform} control higher orders.
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line cap=round,line join=round]
+\definecolor{cycleblue}{RGB}{12,78,102}
+\definecolor{facetred}{RGB}{160,65,18}
+\begin{scope}[shift={(-3,0)}]
+\draw[cycleblue,very thick] (0,0)--(0,1.25)--(1.25,1.25)--(1.25,0);
+\draw[facetred,line width=2pt] (0,0)--(1.25,0) node[midway,below] {$f$};
+\foreach \x in {0,1.25} \foreach \y in {0,1.25} \fill[cycleblue] (\x,\y) circle (1.65pt);
+\node at (.625,-.87) {$j=1,\quad D=3d-4$};
+\end{scope}
+\begin{scope}[shift={(1.55,0)}]
+\fill[facetred!16] (0,0) rectangle (1.25,1.25);
+\fill[cycleblue!12] (0,1.25)--(.67,1.74)--(1.92,1.74)--(1.25,1.25)--cycle;
+\fill[cycleblue!20] (1.25,0)--(1.92,.49)--(1.92,1.74)--(1.25,1.25)--cycle;
+\draw[cycleblue,dashed] (.67,1.74)--(.67,.49)--(1.92,.49) (.67,.49)--(0,0);
+\draw[cycleblue,thick] (0,1.25)--(.67,1.74)--(1.92,1.74)--(1.92,.49)--(1.25,0)
+(1.25,1.25)--(1.92,1.74);
+\draw[facetred,very thick] (0,0) rectangle (1.25,1.25);
+\node[facetred] at (.625,.65) {$f$};
+\node at (.96,-.87) {$j=2,\quad D=5d-12$};
+\end{scope}
+\end{tikzpicture}
+\caption{The first dependent supports in dimensions one and two. The marked cell $f$ is determined by the other oriented facets. Each complete boundary through $f$ contributes once to \eqref{eq:excess}.}
+\label{fig:cycle}
+\end{figure}
+
+\subsection*{Related work}
+Ginsparg, Goldschmidt and Zuber \cite{GGZ} studied expansions in powers of $q^{-1/d}$ for gauge--matter Potts models, including pure gauge specializations. Aizenman and Fr\"ohlich \cite{AF} identified arithmetic obstructions to treating the number of states as a continuous parameter in surface representations. In particular, a power series with constant coefficients cannot simply be assumed. The plaquette random-cluster model was introduced by Hiraoka and Shirai \cite{HS}, and Duncan and Schweinhart \cite{DS} developed its duality for this setting. For the three-dimensional model the relation to the ordinary Potts transition also enters the work of Koteck\'y, Laanait, Messager and Ruiz \cite{KLMR}.
+
+The point of \eqref{eq:main} is the explicit signed coefficient with a uniform error over integer $q$ and all the indicated degrees. We obtain it from an extremal statement about finite subsets of the infinite lattice. The proof of \eqref{eq:series} explains where periodicity can enter. It needs no infinite-volume series expansion within either phase. The least periods of the coefficients of the density jump in Corollary~\ref{cor:jump} are determined in \cite{Periods}, which uses this finite-neighborhood reduction and makes no statement about the periods of the coefficients of $\beta_c$.
+
+\section{A sharp rank bound for cycles}\label{sec:rank}
+
+\leavevmode\phantomsection\label{n:defect}Let $B$ be a finite set of $j$-cells of $\Z^d$, $1\le j\le d$. Over a field let $r(B)$ be the rank of the columns of the ordinary boundary matrix $\partial_j$ indexed by $B$. Set
+\[
+ D_{d,j}(B)=d\,r(B)-j|B|.
+\]
+We write $D(B)$ when the two dimensions are clear. We call $B$ dependent if these columns have a nonzero linear relation. The field is arbitrary throughout this section.
+
+\begin{proposition}\label{prop:rank}
+If $B$ is nonempty then $D_{d,j}(B)\ge d-j$. If $B$ is dependent then $j<d$ and
+\begin{equation}\label{eq:extreme}
+ D_{d,j}(B)\ge (2j+1)d-2j(j+1)=d h_j .
+\end{equation}
+Equality in \eqref{eq:extreme} holds precisely when $B$ consists of all the $j$-faces of one unit $(j+1)$-cube.
+\end{proposition}
+
+The idea is to count columns parallel to an axis before projecting along it. For a dependence the upper and lower layers each contain a cycle. They impose two additional rank costs.
+\begin{proof}
+Fix an axis $i$. Call a cell vertical if it uses that direction. The $n_i$ vertical columns are independent. Indeed, on rows omitting $i$ their boundary is a successive difference along each line of translates. A finitely supported constant on such a line vanishes. This proves independence also when $j=d$.
+
+Projection along $i$ is a cellular chain map, sending vertical cells to zero and the other cells to their projections. The span of the columns therefore has dimension at least $n_i$ plus the rank of the projected horizontal family. Choose one cell of $B$. Each of the $d-j$ axes it omits contributes at least one to the latter rank. Summing over the axes and using $\sum_i n_i=j|B|$ proves the first bound.
+
+\smallskip\noindent
+\emph{The graph case.}
+Suppose $j=1$. Contributions to $D$ add over graph components, and a dependent graph has a component containing a cycle. \leavevmode\phantomsection\label{n:graph}Write $V,E$ for its vertex and edge counts. Its rank is $V-1$, by a spanning tree. Write $P_i$ for the number of lines parallel to axis $i$ meeting its vertices. At most $V-P_i$ of its edges can point along that axis. Thus
+\[
+ d(V-1)-E\ge\sum_i P_i-d\ge d V^{1-1/d}-d .
+\]
+The last inequality is that of Loomis and Whitney \cite{LW}. For completeness, take a uniformly random vertex with coordinate vector $X$. The chain rule for entropy and the fact that conditioning reduces entropy give
+\[
+ \sum_i\log P_i\ \ge\ \sum_i H(X_{\widehat i})
+       \ \ge\ (d-1)H(X)=(d-1)\log V,
+\]
+where the hat deletes a coordinate. In each summand expand in coordinate order and condition each retained coordinate on all its predecessors. Each term of the full expansion is counted $d-1$ times. The displayed estimate for $D$ follows by the arithmetic--geometric mean inequality.
+
+For $V\ge5$ the bound strictly exceeds $3d-4$. For $d=2,3,4$ this follows by substitution, and for $d\ge5$ use $5^{1-1/d}\ge5-5\log(5)/d$ and $5\log 5<9$. With four vertices the only possible cycle is a unit square, with no chord. Every other component contributes positively. This proves the claim for $j=1$.
+
+\smallskip\noindent
+\emph{Slicing.}
+Take $j\ge2$ and a nonzero relation. Choose an axis used by a cell with nonzero coefficient and call it vertical. \leavevmode\phantomsection\label{n:layers}Let $K_s$ be the horizontal $j$-cells at level $s$, and let $L_s$ consist of the $(j-1)$-cells extruded between levels $s$ and $s+1$ to make the vertical cells. View them in copies of $\Z^{d-1}$. Write $P$ for the union of the projected $K_s$. There are two useful bounds,
+\begin{align*}
+ r(B)&\ge \sum_s r(K_s)+\sum_s r(L_s),\\
+ r(B)&\ge \sum_s |L_s|+r(P).
+\end{align*}
+The first follows by putting the horizontal rows and columns first. The horizontal diagonal block splits by level. The vertical rows vanish on horizontal columns, and on the vertical columns they give the boundary matrices of the $L_s$, up to signs. The second bound follows from the projection argument. Multiply the first by $d-1$ and add the second to get
+\begin{equation}\label{eq:slice}
+ D_{d,j}(B)\ \ge\
+ \sum_s D_{d-1,j}(K_s)+
+ \sum_s D_{d-1,j-1}(L_s)+r(P).
+\end{equation}
+
+Every vertical layer with a nonzero coefficient in the relation gives a dependent $L_s$, by the vertical rows. At the bottom and top of these active layers the horizontal rows force at least two distinct nonempty horizontal levels. In particular $r(P)\ge1$. Induction on $j$ gives
+\[
+ D_{d,j}(B)\ge
+ 2(d-1-j)+(2j-1)(d-1)-2(j-1)j+1
+ =(2j+1)d-2j(j+1).
+\]
+
+For equality there is exactly one nonempty vertical layer, since each further one costs at least $d-j>0$. Also $r(P)=1$. Distinct unit $j$-cells have nonproportional boundaries, so $P$ consists of a single cell. Its copies at the bottom and top are forced. Cancellation of the bottom boundary requires all the faces of that cell in the vertical slice. By equality in the induction the slice is exactly this boundary. A horizontal cell at any other height would have disjoint rows from the resulting cube boundary and from all other such cells. It would increase $D$ by $d-j$. This also rules out extra heights when $j=d-1$, where the first sum in \eqref{eq:slice} alone gives no such information.
+
+Conversely the oriented boundary of a cube gives a relation. Its coefficients are determined by any one of them, since each ridge meets exactly two facets and the facet adjacency graph is connected. Thus its rank is $2j+1$, proving equality.
+\end{proof}
+
+\begin{corollary}\label{cor:mod}
+Suppose that $B$ supports a nonzero relation modulo an integer $q\ge2$. The rational rank $r_{\Q}(B)$ satisfies \eqref{eq:extreme} in place of $r(B)$, with strict inequality unless $B$ is a cube boundary.
+\end{corollary}
+\begin{proof}
+A nontrivial finite kernel contains an element of prime order $p$ dividing $q$. Its entries are multiples of $q/p$, and removing that factor gives a nonzero relation modulo $p$. A minor nonzero modulo $p$ is nonzero over $\Q$. Apply Proposition~\ref{prop:rank} over $\F_p$.
+\end{proof}
+
+\section{The two phases and a finite neighborhood}\label{sec:local}
+
+\subsection{Input from the transition theorem}
+\leavevmode\phantomsection\label{n:shift}Write $t=\log(e^\beta-1)$, $t_c=\log(e^{\beta_c}-1)$,
+$\delta=t_c-a\log q$, and $x=q^{-1/d}$. Expanding the spin weight as a product of $1+e^t{\bf1}_{\{(\mathrm d\sigma)(f)=0\}}$ gives a random set of open cells, those selected in the expansion. Write $\theta(t)$ for the free-state probability of an open cell. We need only regular $t$, where the pressure is differentiable. The other $t$ form a null set.
+
+The following facts are inputs from the preprint \cite{AP}, at the revision specified in the bibliography. We use its random-cluster representation, the proof of its rare-cluster lemma, and the proof locating its transition. The arguments below do not independently prove the existence of those two phases.
+\begin{enumerate}
+\item The transition is unique for all sufficiently large $q$, with $\delta=o(1)$. The self-dual value when $d=2k$ is $t_c=(\log q)/2$.
+\item The pressure divided by the number of interacting cells per unit volume has derivative $\theta(t)$. With the normalization of \cite{AP}, it tends to zero at $-\infty$ and differs from $t-a\log q$ by a quantity tending to zero at $+\infty$. Integrating from the two ends to the transition gives
+\begin{equation}\label{eq:pressure}
+ \delta=\int_{-\infty}^{t_c}\theta(t)\,\mathrm dt
+        -\int_{t_c}^{\infty}(1-\theta(t))\,\mathrm dt.
+\end{equation}
+\item Call the open cells below $t_c$ and the missing cells above $t_c$ rare. Join open cells sharing a $(k-1)$-face and missing cells in a common $(k+1)$-cell. In the infinite-volume free-box limit the probability that the rare component of a fixed cell reaches distance $R$ is at most
+\begin{equation}\label{eq:contour}
+ \sum_{s\ge R-C}(2s+2C+1)^d (3^d-1)^{2(s-1)}
+       \big(C_d q^{-1/(d\,2^{d-k})}\big)^s
+\end{equation}
+for $R>C$, with constants depending only on $d$. Here one may use the maximum coordinate distance of the cell centers, increasing $C$ by a bounded amount. It is the sum in the proof of the rare-cluster lemma of \cite{AP} that we use. A bound exponential in $R$ alone would lose the dependence on $q$ needed below.
+\end{enumerate}
+
+\subsection{A common finite-volume law}
+\leavevmode\phantomsection\label{n:phase}Put $u=|t-t_c|$ and $y=e^{-u}$. For each side define a cell dimension $j$, a shift $z$, and a rare-cell density $\rho$ by
+\[
+\begin{array}{c|ccc}
+ &j&z&\rho\\ \hline
+ t<t_c &k&\delta&\theta(t)\\
+ t>t_c &d-k&-\delta&1-\theta(t).
+\end{array}
+\]
+The phase $t>t_c$ uses cells on the dual lattice. In each line the activity is $\lambda=q^{j/d}e^z y$. Thus $\lambda=e^t$ for open cells and $\lambda=qe^{-t}$ for missing cells. Figure~\ref{fig:phase} shows how the two activities change with the distance from $t_c$.
+
+\leavevmode\phantomsection\label{n:weight}In a finite box the probability of a rare set $B$ is proportional to
+\begin{equation}\label{eq:weights}
+ W(B)=\frac{\lambda^{|B|}}{|\im A_B|},
+\end{equation}
+where $A_B$ denotes the corresponding columns of a matrix over $\Z/q\Z$. For open cells this is the boundary matrix, by counting spin fields satisfying the selected constraints. The image order of a matrix and of its transpose agree by Smith reduction. For missing cells it is the coboundary on $k$-cochains. Indeed a closed $k$-cochain supported on the missing cells is a coboundary in the box, and all such cochains have the same number of preimages. There are $q^{|B|}/|\im A_B|$ of them. After dualizing, the columns away from the box boundary are ordinary $j$-cell boundaries up to signs. In either description adjacency is precisely sharing a nonzero row.
+
+\leavevmode\phantomsection\label{n:order}Given the other selected columns, let $H_f$ be the order of the column of $f$ modulo their span. Its conditional selection probability is
+\begin{equation}\label{eq:odds}
+ \frac{\lambda}{H_f+\lambda},\qquad 1\le H_f\le q,
+\end{equation}
+since adjoining the column multiplies the image order by $H_f$. This probability increases as the selected set grows. In particular forcing any set of columns absent decreases the law stochastically. One can see this by coupling single-column updates with a common uniform variable and passing to the stationary laws of the two finite chains, which are irreducible on their respective allowed sets.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line cap=round]
+\definecolor{cold}{RGB}{12,78,102}
+\definecolor{hot}{RGB}{160,65,18}
+\draw[->] (-4.9,0)--(4.9,0) node[right] {$t$};
+\draw (0,-.12)--(0,.12) node[above] {$t_c$};
+\draw[->,cold,thick] (-.17,.57)--(-3.25,.57) node[midway,above] {$u$};
+\draw[->,hot,thick] (.17,.57)--(3.25,.57) node[midway,above] {$u$};
+\draw[cold,thick] (-3.25,.57)--(-3.25,-.1);
+\draw[hot,thick] (3.25,.57)--(3.25,-.1);
+\node[cold] at (-3.25,-.42) {$t_c-u$};
+\node[hot] at (3.25,-.42) {$t_c+u$};
+\node at (-2.8,-1.02) {\small Open $k$-cells};
+\node at (2.8,-1.02) {\small Missing cells, dual degree $d-k$};
+\node at (-2.8,-1.56) {$\lambda=q^{k/d} e^{\delta}e^{-u}$};
+\node at (2.8,-1.56) {$\lambda=q^{(d-k)/d}e^{-\delta}e^{-u}$};
+\end{tikzpicture}
+\caption{Both rare-cell activities decay as $e^{-u}$ as one moves away from the transition. In the pressure difference \eqref{eq:pressure} the integral on the left has positive sign and the one on the right negative sign.}
+\label{fig:phase}
+\end{figure}
+
+\subsection{Local approximation}
+\leavevmode\phantomsection\label{n:ball}Fix a cell $f$ of the appropriate lattice. Write $V_R$ for all $j$-cells whose centers are at maximum coordinate distance at most $R$ from its center. Let $\rho_R$ be the selection probability of $f$ in \eqref{eq:weights} on $V_R$ with the ordinary boundary matrix. In particular there is no wiring on its boundary.
+
+\begin{lemma}\label{lem:local}
+For any $A>0$ and all sufficiently large fixed $R=R(d,A)$, on each side of the transition
+\[
+ 0\le \rho-\rho_R\le C_{d,A}q^{-A},
+ \qquad \int_0^\infty |\rho-\rho_R|\,\mathrm du
+                      =O_{d,A}(q^{-A}\log q).
+\]
+The pointwise statement is for regular temperatures.
+\end{lemma}
+
+\begin{proof}
+First take a finite box containing $V_R$ well inside its interior. For the lower bound force every exterior column absent. For the upper bound reveal every exterior column and then, in a fixed order, all unexamined neighbors of revealed selected columns, continuing until none remain. At termination, the unrevealed columns have row supports disjoint from those of all revealed selected columns. Thus conditional on the record they have exactly law \eqref{eq:weights} on the unrevealed subset of $V_R$. The adaptive order imposes no additional constraint on that subset. If $f$ was not examined, its conditional probability is at most $\rho_R$ by monotonicity. Figure~\ref{fig:explore} illustrates the two possible outcomes for the marked cell.
+
+If $f$ was examined, some neighbor of $f$ has a selected path to the exterior. This event can be tested in a fixed neighborhood by stopping the path upon its first exit. It is essential here to include the neighbors even when $f$ is absent. Pass to the free-box limit with $R$ fixed. The union bound over neighbors and \eqref{eq:contour} give the desired power for sufficiently large $R$, since the summands are bounded by a geometric sequence with ratio $O_d(q^{-1/(d\,2^{d-k})})$ for large $q$. This passage uses no estimate uniform up to the boundary of dual boxes.
+
+Finally \eqref{eq:odds} implies $\rho\le\lambda\le2qe^{-u}$ for large $q$. Integrate the uniform estimate up to $(A+1)\log q$ and use the bound $2qe^{-u}$ on the remaining ray.
+\end{proof}
+
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=.57cm,y=.57cm,line cap=round]
+\definecolor{cycleblue}{RGB}{12,78,102}
+\definecolor{facetred}{RGB}{160,65,18}
+\foreach \off in {0,10} {
+ \begin{scope}[shift={(\off,0)}]
+ \fill[gray!12] (-.5,-.5) rectangle (7.5,4.5);
+ \fill[white] (.5,.5) rectangle (6.5,3.5);
+ \draw[gray!65,densely dashed] (.5,.5) rectangle (6.5,3.5);
+ \foreach \x in {0,...,7} \foreach \y in {0,...,4} {
+   \fill[gray!50] (\x,\y) circle (1.1pt);
+ }
+ \draw[facetred,thick,fill=white] (4,2) circle (3pt);
+ \node[above,facetred] at (4,2.12) {$f$};
+ \draw[cycleblue,very thick] (0,2)--(2,2);
+ \foreach \x in {0,1,2} \fill[cycleblue] (\x,2) circle (2.2pt);
+ \end{scope}
+}
+\foreach \x/\y in {1/1,2/1,1/3,2/3,3/2,11/1,12/1,11/3,12/3,13/3,13/1}
+ \draw[cycleblue,fill=white] (\x,\y) circle (2.1pt);
+\draw[cycleblue,very thick] (12,2)--(13,2);
+\fill[cycleblue] (13,2) circle (2.2pt);
+\draw[facetred,thin] (14,2) circle (4.7pt);
+\node at (3.5,-1.1) {\small $f$ remains unexamined};
+\node at (13.5,-1.1) {\small a neighbor reveals $f$};
+\end{tikzpicture}
+\caption{Exploration from outside the dashed box, shown on a schematic adjacency graph. Solid dots on a path are selected cells. Open blue circles are exposed vacancies. On the right the search reaches a neighbor of $f$, so the error event can occur even if $f$ itself is vacant.}
+\label{fig:explore}
+\end{figure}
+
+\subsection{The finite polynomial}
+\leavevmode\phantomsection\label{n:smith}For $B\subset V_R$ use rational rank in $D(B)$. Write $s_1,\ldots,s_r$ for the positive Smith factors of its integer boundary matrix. Then exactly
+\begin{equation}\label{eq:smith}
+ W(B)=g_B(q)x^{D(B)}(e^z y)^{|B|},
+ \qquad g_B(q)=\prod_{i=1}^r\gcd(q,s_i).
+\end{equation}
+Each Smith entry has image of order $q/\gcd(q,s_i)$. In particular $g_B$ is periodic in $q$ and bounded by a constant depending only on $B$. The empty set has weight one. Proposition~\ref{prop:rank} gives $D(B)\ge d-j\ge1$ for every other term, so the sum of all weights is $1+O_{d,R}(xy)$ uniformly in $u$ for $|z|\le1$.
+
+\section{The first term from a cycle}\label{sec:correction}
+
+\leavevmode\phantomsection\label{n:base}The independent-cell density is $p_0=\lambda/(q+\lambda)$. We first evaluate the integrated excess on each side separately.
+
+\begin{lemma}\label{lem:excess}
+For either choice of $j$ and $z$ in Section~\ref{sec:local},
+\[
+ \int_0^\infty(\rho-p_0)\,\mathrm du
+   =\frac{d-j}{j+1}q^{-h_j}
+       +O_d\big(q^{-h_j-1/d}\big).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $A>\max_j h_j+2$ in Lemma~\ref{lem:local}, and keep $R$ fixed, large enough to include the incident unit cubes. By \eqref{eq:smith}, the numerator for $\rho_R$ is $O_d(xy)$ and the denominator is at least one. Equation~\eqref{eq:pressure} and the integrated approximation give $\delta=O_d(x)$, improving the initial $\delta=o(1)$.
+
+Let $B$ be the random subset of $V_R$ and compute $H_f$ from $B\setminus\{f\}$. Subtracting $p_0$ from the conditional probability in \eqref{eq:odds} gives the exact identity
+\begin{equation}\label{eq:excess}
+ \rho_R-p_0
+   =\E_R\!\left[{\bf1}_{\{f\in B\}}\frac{q-H_f}{q+\lambda}\right].
+\end{equation}
+Only $B$ containing $f$ with $H_f<q$ contribute. Such a $B$ has a nonzero relation modulo $q$, since a positive multiple smaller than $q$ of the marked column is in the span of the others. By Corollary~\ref{cor:mod} and integrality, every contributing set other than a cube boundary has $D(B)\ge d h_j+1$. In total these terms give $O_d(x^{d h_j+1}y)$, using the bounded Smith factors of the fixed finite neighborhood.
+
+On a cube boundary there are $2j+2$ cells. Over $\Z/q\Z$ every relation is determined by the coefficient of $f$, by the ridge equations, and each coefficient value occurs in a multiple of the oriented boundary. Hence $H_f=1$ and the image has order $q^{2j+1}$. Each such $B$ has weight $x^{d h_j}(e^z y)^{2j+2}$. There are $2(d-j)$ choices, since one chooses a new direction and a side. The factor $(q-1)/(q+\lambda)$ and the reciprocal of the normalizing sum both equal $1+O_d(x)$, as does $e^{(2j+2)z}$. Consequently
+\[
+ \rho_R-p_0
+  =2(d-j)x^{d h_j} y^{2j+2}+O_d(x^{d h_j+1}y).
+\]
+Integration divides the main coefficient by $2j+2$, and Lemma~\ref{lem:local} absorbs the error from the finite neighborhood.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\leavevmode\phantomsection\label{n:excess}Write $v_c=e^{t_c}$ and let $E$ be the lower-phase excess of Lemma~\ref{lem:excess} minus the upper-phase excess. The independent densities integrate explicitly, so \eqref{eq:pressure} becomes
+\[
+ \delta=\log(1+v_c/q)-\log(1+1/v_c)+E.
+\]
+Equivalently, with $W=q^a e^E$,
+\[
+ \frac{1+v_c}{1+v_c/q}=W,\qquad
+ 1+v_c=\frac{W(1-1/q)}{1-W/q}.
+\]
+At $E=0$ the logarithm of the last expression is exactly $\beta_0$. Its derivative with respect to $E$ is $(1-W/q)^{-1}=1+O_d(x)$ between zero and the actual excess.
+
+If $2k\ne d$, then $h_{d-J}-h_J=2(2J-d)/d\ge 2/d$. The larger cell dimension thus gives the leading contribution to $E$, with positive sign for $k>d/2$ and negative sign for $k<d/2$. This proves \eqref{eq:main}. In the self-dual case use the exact location from \cite{AP}. Finally $h_J\ge1>b$ and $\log(1-q^{-1})-\log(1-q^{-b})\sim q^{-b}$.
+\end{proof}
+
+\section{Computing the coefficients}\label{sec:series}
+
+We first give a finite algorithm with a specified search region. The quantitative error for increasing order will follow in Section~\ref{sec:uniform}.
+
+\subsection{A radius for a given order}
+A finite family is connected when its cells are connected by shared boundary rows. \leavevmode\phantomsection\label{n:span}For a connected $B$ let $l_i(B)$ be the length of its bounding box in direction $i$ as a union of closed cells. Then
+\begin{equation}\label{eq:span}
+ (d-j)l_i(B)\le D(B).
+\end{equation}
+Indeed, for each integer unit interval between its extremes in direction $i$, connectedness supplies a cell extending across that interval. Select one such cell for each interval. For an axis $s\ne i$, the selected cells omitting $s$ project along $s$ to cells extending in direction $i$ at distinct intervals. Their boundaries are independent by the finite-line argument of Proposition~\ref{prop:rank}. Hence $r(B)-n_s$ is at least their count, with $n_s$ the number of cells of $B$ using direction $s$. Each selected cell omits $d-j$ axes. Summing over all $s$ proves \eqref{eq:span}.
+
+\leavevmode\phantomsection\label{n:poly}Use a formal variable $w$ for $x$ while keeping the integer $q$ fixed in the Smith factors. Introduce variables $v_g$ for the cells of $V_R$ and form the polynomial
+\[
+ Z_R(w,\mathbf v;q)=
+ \sum_{B\subset V_R}g_B(q)w^{D(B)}\prod_{g\in B}v_g .
+\]
+Its constant term in $w$ is one. The marked density is obtained from
+\begin{equation}\label{eq:marked}
+ P_{j,R}(w,z,y;q)=
+ \left.v_f\frac{\partial}{\partial v_f}\log Z_R(w,\mathbf v;q)
+ \right|_{v_g=e^z y\ \text{for all }g}.
+\end{equation}
+Thus $P_{j,R}(x,z,y;q)=\rho_R$ for the corresponding phase parameters.
+
+\begin{lemma}\label{lem:stabilize}
+The coefficients of $w^n$ in \eqref{eq:marked} for $1\le n\le L$ are independent of the integer radius $R\ge L+1$.
+\end{lemma}
+\begin{proof}
+A monomial of the formal $\log Z_R$ supported on a disconnected set $T$ has zero coefficient. Setting the variables outside $T$ to zero preserves the coefficient, and the restricted partition sum factors over the components since the row supports are disjoint. Its logarithm is a sum.
+
+A surviving monomial after marking is supported on a connected set containing $f$. In any product giving it in the logarithmic expansion, split each factor's family into connected components $B_i$, retaining repetitions. Their defects sum to $n$, by disjoint rows within each factor. Their union is connected, so the length of any coordinate projection of the union is at most the sum of the individual projection lengths. By \eqref{eq:span} this is at most $n/(d-j)$. All its cells are inside $V_{L+1}$. Its coefficient depends only on its support and exponents, as seen by setting all outside variables to zero again.
+\end{proof}
+
+\subsection{Integrating and solving the equation}
+\leavevmode\phantomsection\label{n:integral}Define
+\begin{align}
+ F_{j,R}(w,z;q)&=\int_0^1 P_{j,R}(w,z,y;q)\,\frac{\mathrm dy}{y},\label{eq:F}\\
+ G_R(w,z;q)&=F_{k,R}(w,z;q)-F_{d-k,R}(w,-z;q).\label{eq:G}
+\end{align}
+For now these are formal series in $w$. Every monomial of $P_{j,R}$ contains a positive power of $y$. A product involving $m$ cells counted with multiplicity contributes a factor $e^{mz}y^m$, so integration replaces it by $e^{mz}/m$. The substitution $y=e^{-u}$ gives the same integral as in \eqref{eq:pressure}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:orders}]
+For fixed $L$, choose $A>(L+1)/d$ and then $R\ge L+1$ as in Lemma~\ref{lem:local}. For $|z|\le1$ and $0\le y\le1$ the nonconstant part of $Z_R$ after substitution is $O_{d,R}(|w|y)$ near zero, uniformly in $q$. The same is true of its marked numerator. Expand the reciprocal by the geometric series. The error after degree $L$ in the marked ratio is $O_{d,R,L}(|w|^{L+1}y)$, which can be integrated against $\mathrm dy/y$. Thus with $G^{[L]}$ the truncation of \eqref{eq:G} at degree $L$,
+\begin{equation}\label{eq:truncated}
+ \delta=G^{[L]}(x,\delta;q)+O_{d,L}(x^{L+1}).
+\end{equation}
+By Lemma~\ref{lem:stabilize}, $R=L+1$ suffices to compute this polynomial.
+
+Starting with zero, iterate $z\mapsto G^{[L]}(w,z;q)$ in truncated series through degree $L$. Every term contains $w$, so $L$ iterations determine a unique solution $Z^{[L]}(w;q)$ modulo $w^{L+1}$. The Taylor coefficients of the exponentials are rational, and all dependence on $q$ enters through finitely many periodic Smith factors. Finite sums and products preserve periodicity. These coefficients are bounded uniformly in $q$ at fixed $L$. Substitution of $Z^{[L]}(x;q)$ into \eqref{eq:truncated} has residual $O_{d,L}(x^{L+1})$. On $|z|\le1$ the derivative of the finite right side in $z$ is $O_{d,L}(x)$. Subtract the equations and absorb this multiple of the difference to conclude
+\[
+ \delta=Z^{[L]}(x;q)+O_{d,L}(x^{L+1}).
+\]
+Finally expand the exact identity
+\begin{equation}\label{eq:change}
+ \beta_c-a\log q=\delta+\log(1+x^k e^{-\delta}).
+\end{equation}
+The construction is consistent under further truncation and uses rational operations only.
+\end{proof}
+
+\section{Bounds when the order grows}\label{sec:uniform}
+
+\leavevmode\phantomsection\label{n:uniform}Put $P=d\,2^d$, $B_*=P+d$ and $\tau=1/(3d B_*)$. We use a small complex disk for the finite sums. The integer in the Smith factors stays fixed throughout each such argument.
+
+\begin{theorem}\label{thm:uniform}
+The coefficients of Theorem~\ref{thm:orders} satisfy
+\[
+ |c_n(q)|\le \big(C_d (n+1)^{B_*}\big)^n
+ \qquad(n\ge1,\ q\ge2).
+\]
+For all sufficiently large integer $q$ and $1\le L\le q^\tau$, the absolute error in \eqref{eq:series} is at most $C_d q^{-(L+1)/(2d)}$. In particular, for $L=\lfloor q^\tau\rfloor$ it is at most $\exp(-c_d q^\tau\log q)$ for some $c_d>0$.
+\end{theorem}
+
+\subsection{An integral estimate}
+For this argument $D(B)$ always uses rational rank.
+
+\begin{lemma}\label{lem:torsion}
+For any finite set $B$ of $j$-cells with $1\le j<d$,
+\begin{equation}\label{eq:torsion}
+ g_B(q)\le\prod_{i=1}^r s_i\le(2j)^{D(B)/(2d)} .
+\end{equation}
+In particular, if a Smith entry is divisible by a prime power $p^a$, then $D(B)\ge 2d a\log(p)/\log(2j)$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{n:chains}Take the integral chain groups $C_i$ of $B$ and all its faces. Choose as vertical an axis maximizing the number $n$ of vertical $j$-cells. Then $r-n\le D(B)/d$ since the mean of these counts over the axes is $j|B|/d$. Write $V_i'$ for the subgroup generated by the vertical $i$-cells, with $V_0'=0$.
+
+The torsion of $C_{j-1}/\partial C_j$ has order $\prod s_i$. It injects into the torsion of
+\[
+ C_{j-1}/(V_{j-1}'+\partial C_j).
+\]
+Indeed its kernel is the image of $V_{j-1}'$ in $C_{j-1}/\partial C_j$. This image is isomorphic to $V_{j-1}'$ because $V_{j-1}'\cap\partial C_j=0$. Here we use that $\partial^2=0$ and the boundary is injective on vertical chains by finite differences.
+
+\leavevmode\phantomsection\label{n:quotient}Now first form the free group
+\[
+ U=C_{j-1}/(V_{j-1}'+\partial V_j').
+\]
+After killing the vertical rows, every vertical $j$-cell identifies its two horizontal ends. With consistent orientations these relations are differences of basis vectors. A basis of $U$ is given by the classes of horizontal faces joined by these identifications. The horizontal $j$-boundaries project to columns of norm $\sqrt{2j}$ in that basis, as their $2j$ faces have distinct projections along the vertical axis. The rank of this projected matrix is at most $r-n$, because we killed the $n$ independent vertical boundaries. Its cokernel is exactly the displayed quotient into which the original torsion injects. The order of its torsion divides any nonzero maximal minor. Hadamard's bound gives $(2j)^{(r-n)/2}$, with the empty minor interpreted as one. Figure~\ref{fig:quotient} depicts these identifications for squares.
+\end{proof}
+
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=.7cm,y=.7cm,>=stealth,line cap=round]
+\definecolor{cycleblue}{RGB}{12,78,102}
+\definecolor{facetred}{RGB}{160,65,18}
+\foreach \x in {0,2} \foreach \y in {0,1,2,3} {
+ \draw[gray!60] (\x,\y)--++(1.55,0);
+}
+\foreach \y in {0,1} {
+ \fill[cycleblue!14] (0,\y) rectangle (1.55,\y+1);
+ \draw[cycleblue,thick] (0,\y) rectangle (1.55,\y+1);
+}
+\fill[facetred!13] (2,2) rectangle (3.55,3);
+\draw[facetred,thick] (2,2) rectangle (3.55,3);
+\draw[->,thick] (4.35,1.5)--(6.05,1.5);
+\node[above] at (5.2,1.5) {$U$};
+\draw[cycleblue,very thick] (7,1)--(8.55,1);
+\draw[facetred,very thick] (9,2.5)--(10.55,2.5);
+\foreach \x/\y in {7/3,9/1,9/0} {
+ \draw[gray!85,thick] (\x,\y)--++(1.55,0);
+}
+\node at (1.775,-.63) {\small before the quotient};
+\node at (8.775,-.63) {\small horizontal classes};
+\end{tikzpicture}
+\caption{Vertical squares identify their two horizontal ends once the vertical edges have been killed. The two adjacent squares on the left identify three edges, while the single square on the right identifies two. Gray edges stand for unpaired horizontal generators of the larger complex.}
+\label{fig:quotient}
+\end{figure}
+
+\subsection{Counting sets of a given defect}
+\begin{lemma}\label{lem:count}
+For $R\ge2$ and $n\ge1$ the number of subsets $B\subset V_R$ with $D(B)=n$ is at most $(C_d R^{P})^n$.
+\end{lemma}
+\begin{proof}
+Call a lattice vertex partial if it meets some but not all incident $j$-cells of $B$, where the full set of possibilities is taken in the infinite lattice. We claim that the number of partial vertices is at most $2^d n$.
+
+Choose a sign for each axis and group the cells of $B$ by the corner from which all their directions have the chosen signs. Group boundary rows by the same convention. Ordering corners by signed coordinate sum gives a block triangular matrix. Each diagonal block is, up to signs, the simplex boundary with columns the family $\mathcal S$ of direction sets at this corner. A column is indexed by a $j$-subset, and the rows of that column by its $(j-1)$-subsets. For $j=1$ the single row is indexed by the empty set. The full rank is at least the sum of the diagonal ranks, by choosing an invertible minor in each.
+
+If the block has rank $r_0$, then $dr_0\ge j|\mathcal S|$, since for each axis the columns using it are independent on the rows omitting it. A nonempty proper family has strict inequality. Indeed choose a member $S$ and a nonmember $S'$ differing by one exchange, possible by connectedness of the exchange graph of $j$-subsets. For $i\in S'\setminus S$, the row $S\cap S'$ sees $S$ and no present column using $i$. Hence the rank strictly exceeds the number using $i$. Summing the positive integer slacks over all such corners gives at most $n$ for each fixed sign choice.
+
+Every partial vertex has a nonempty proper family for at least one sign choice. Otherwise each choice gives either all or none of the possible cells at that corner. Two choices differing in one sign have a common possible cell since $j<d$. They must therefore agree, contradicting partiality. This proves the claim after summing over the $2^d$ choices.
+
+Specify these at most $2^d n$ vertices in a box of at most $C_d R^d$ vertices, and specify the incident selected cells at each. On every nearest-neighbor component of the remaining lattice, all vertices must have the same status, full or empty. Indeed two neighbors share a possible $j$-cell. Deleting $m$ vertices creates at most $1+2dm$ components, so the remaining choices cost at most $2^{1+2dm}$. This description determines the family, and the resulting bound is $(C_d R^{d2^d})^n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+Choose an integer $R=\lceil C_0(L+1)\rceil$ with $C_0$ depending only on $d$ and large enough as follows. For all sufficiently large $q$, each summand in \eqref{eq:contour} is at most $q^{-\gamma s}$ with $\gamma=1/(2d\,2^{d-k})$, since the factors independent of $q$ grow at most exponentially in $s$. We can therefore take $C_0$ so the bound after the neighbor union in Lemma~\ref{lem:local} is at most $C_d q^{-4(L+1)}$. Split the integral at $(4(L+1)+1)\log q$ and use $\rho\le2qe^{-u}$ for the tail. Uniformly in $L\ge1$ this gives
+\begin{equation}\label{eq:residual}
+ |\delta-G_R(x,\delta;q)|\le C_d q^{-3(L+1)}.
+\end{equation}
+Here the functions in \eqref{eq:F}--\eqref{eq:G} are the exact finite-neighborhood ratios integrated in $y$.
+
+Work on the complex disks $|z|\le R^{-d}$ and $|w|\le r_R=c_0 R^{-B_*}$, with $c_0>0$ sufficiently small depending only on $d$. Each $B\subset V_R$ has at most $C_d R^d$ cells, hence $|e^{z|B|}|\le e^{C_d}$. By Lemmas~\ref{lem:torsion} and~\ref{lem:count}, the sum of the absolute values of all nonempty weights in the substituted partition sum is bounded by
+\[
+ C_d y\sum_{n\ge1}(C_d R^P |w|)^n
+            \le C'_d y R^P |w| .
+\]
+The same bound holds for the marked numerator, and a $z$ derivative costs at most an additional $C_d R^d$. Choose $c_0$ so that the partition sum is within $1/2$ of one. Division and integration now give analytic functions with
+\[
+ |G_R(w,z;q)|\le C_d R^P |w|,\qquad
+ |\partial_zG_R(w,z;q)|\le C_d R^{P+d}|w|.
+\]
+All constants are uniform in the integer $q$. After decreasing $c_0$ these bounds are at most $R^{-d}/2$ and $1/2$, respectively. Iteration from zero gives an analytic fixed point $Z_R^*(w;q)$ of $z\mapsto G_R(w,z;q)$ bounded in modulus by $R^{-d}$. The function
+\[
+ T_R(w;q)=Z_R^*(w;q)+\log\big(1+w^k e^{-Z_R^*(w;q)}\big)
+\]
+is analytic and uniformly bounded on this disk, using the logarithm at one. By Lemma~\ref{lem:stabilize} and the formal iteration, its coefficients through degree $L$ are exactly those of Theorem~\ref{thm:orders}. Cauchy's estimate with $L=n$ proves the claimed coefficient bound.
+
+Finally for $1\le L\le q^\tau$ and large $q$ we have $x/r_R\le C_d q^{-2/(3d)}\le q^{-1/(2d)}$ and $|\delta|\le C_d x\le R^{-d}$. By \eqref{eq:residual} and the contraction estimate,
+$|\delta-Z_R^*(x;q)|\le 2C_d q^{-3(L+1)}$.
+The change of variables \eqref{eq:change} has bounded derivative in this range. Summing the geometric majorant for the Taylor tail of $T_R$ proves the stated error.
+\end{proof}
+
+\begin{corollary}\label{cor:jump}
+The jump $\theta(t_c+)-\theta(t_c-)$ has an expansion with constant term one, with the same coefficient and remainder bounds as in Theorem~\ref{thm:uniform} for the positive orders.
+\end{corollary}
+\begin{proof}
+Take one-sided limits through regular temperatures in the pointwise estimate of Lemma~\ref{lem:local}, using the radius and contour bound from the proof of Theorem~\ref{thm:uniform}. These limits exist by monotonicity. Both marked ratios have $y=1$ at the limit. The jump differs from
+\[
+ 1-P_{k,R}(x,\delta,1;q)-P_{d-k,R}(x,-\delta,1;q)
+\]
+by $O_d(q^{-4(L+1)})$. The same disk estimates apply to the unintegrated ratios, since the bound for the numerator at $y=1$ is $C_d R^P |w|$. Their $z$ derivatives are uniformly bounded, so replacing $\delta$ by $Z_R^*(x;q)$ costs $O_d(q^{-3(L+1)})$. Lemma~\ref{lem:stabilize} gives consistency at each order, and the same Cauchy estimate and Taylor tail bound finish the proof.
+\end{proof}
+
+\section{Finite checks}\label{sec:checks}
+The accompanying Python program uses exact modular elimination to enumerate all subfamilies of four finite cell sets. For primes $2,3,5,7$ it checks the lower bounds of Proposition~\ref{prop:rank} and compares the full list of dependent equality cases with the elementary cube boundaries in each box. The numbers in the last two columns are per field.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Side lengths & $j$ & Families & Equality cases\\
+\midrule
+$2,2$ & 1 & 4096 & 4\\
+$1,1,1$ & 1 & 4096 & 6\\
+$2,1,1$ & 2 & 2048 & 2\\
+$1,1,1,1$ & 3 & 256 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+These give $41\,984$ family--field pairs. For single cube boundaries the program also enumerates $121\,936$ coefficient vectors over composite moduli. It recovers image orders of all subfamilies from the supports of kernel elements. At three rational activities in each of six cases it compares the marked ratio with \eqref{eq:excess} and checks that omitting the conditional factor would give a wrong answer. None of the proofs depends on these computations.
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item What is the next contribution after removing the full single-cube weight? The integer gap in Corollary~\ref{cor:mod} suffices for the leading term. To go further one needs to distinguish interactions of nearby cubes from the effect of normalizing their individual weights.
+\item What is the least exponent of growth of the coefficients in Theorem~\ref{thm:uniform}? Our count allows arbitrary locations for partial vertices. Their incidences strongly restrict which choices can occur.
+\item For which non-self-dual pairs $(d,k)$ do the temperature coefficients actually vary with $q$ at a fixed order? Equation~\eqref{eq:G} subtracts two integrated densities. A torsion contribution on one side alone does not rule out cancellation.
+\item Can one obtain an error exponentially small in a larger power of $q$? The present disk shrinks with the volume because the argument bounds the absolute values of all weights before taking a ratio.
+\item How far toward small $q$ can one control the displacement from $\beta_0$? Our use of \eqref{eq:contour} requires a small geometric ratio even before applying the sharp finite-support inequality.
+\end{enumerate}
+
+\section*{Funding}
+The research program was supported by the European Research Council under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), Convex Nexus Capital, the Israel Science Foundation (grant 4101/25), and Axia through the BRAG Research Partnership. Google Cloud provided education credits to the program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is among the funders listed above.
+
+\section*{Code and data availability}
+The \href{https://github.com/yspennstate/potts-gauge-cycle-correction}{paper repository} contains the source, \texttt{verify.py} and its reference output \texttt{checks.json}. The checks use the Python standard library and no external data. The phase estimates used here are in the revision of \cite{AP} identified below. The shared research tools are described in \cite{MB,Framework} and the \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper grew out of the author's program on using AI systems for mathematical research. The author directed the program. OpenAI Codex sessions using models of the GPT-6 family worked on the mathematics, exposition and verification through Math Brain and the Brain framework \cite{MB,Framework}. The drafting session developed the sharp cycle bound, the signed temperature correction and the finite-neighborhood method, wrote the manuscript and prepared the finite checks. A second session developed a vacancy recursion, the coordinate span estimate, and the use of partial vertices, an integral quotient and shrinking analytic disks for growing orders. The drafting session adapted those arguments to finite sums and derived \eqref{eq:torsion}. The contributor of the growing-order argument and a third Codex session checked the cycle calculation and the integrated expansion, including the slicing, modular reduction and pressure matching. Work on arithmetic effects in the density jump proceeded separately.
+
+The proof uses the phase estimates of the earlier unrefereed preprint \cite{AP}. Ginsparg, Goldschmidt and Zuber \cite{GGZ} developed large-$q$ series, and Aizenman and Fr\"ohlich \cite{AF} identified arithmetic effects in surface sums. The new derivations concern the sharp support inequality, the correction with its error bound, and the finite-order procedure with a growing-order estimate. A further session, using Anthropic's Claude, read the final source, checked the arguments of Sections~\ref{sec:rank} to \ref{sec:uniform} against the statements, added the references to \cite{HS,LW,Periods}, and prepared the release. No formal proof assistant was used. The computational checks in Section~\ref{sec:checks} cover only the finite instances described there. The author takes full responsibility for the content of this paper.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AF} M. Aizenman and J. Fr\"ohlich, \emph{Topological anomalies in the $n$ dependence of the $n$-states Potts lattice gauge theory}, Nuclear Phys. B \textbf{235} (1984), 1--18. \href{https://doi.org/10.1016/0550-3213(84)90144-5}{doi:10.1016/0550-3213(84)90144-5}.
+\bibitem{DS} P. Duncan and B. Schweinhart, \emph{Topological phases in the plaquette random-cluster model and Potts lattice gauge theory}, Comm. Math. Phys. \textbf{406} (2025), article 145. \href{https://doi.org/10.1007/s00220-025-05322-5}{doi:10.1007/s00220-025-05322-5}.
+\bibitem{GGZ} P. Ginsparg, Y. Y. Goldschmidt and J.-B. Zuber, \emph{Large $q$ expansions for $q$-state gauge-matter Potts models in lagrangian form}, Nuclear Phys. B \textbf{170} (1980), 409--432. \href{https://doi.org/10.1016/0550-3213(80)90419-8}{doi:10.1016/0550-3213(80)90419-8}.
+\bibitem{HS} Y. Hiraoka and T. Shirai, \emph{Tutte polynomials and random-cluster models in Bernoulli cell complexes}, 2016. \href{https://arxiv.org/abs/1602.04561}{arXiv:1602.04561}.
+\bibitem{KLMR} R. Koteck\'y, L. Laanait, A. Messager and J. Ruiz, \emph{The $q$-state Potts model in the standard Pirogov--Sinai theory: surface tensions and Wilson loops}, J. Statist. Phys. \textbf{58} (1990), 199--248. \href{https://doi.org/10.1007/BF01020292}{doi:10.1007/BF01020292}.
+\bibitem{LW} L. H. Loomis and H. Whitney, \emph{An inequality related to the isoperimetric inequality}, Bull. Amer. Math. Soc. \textbf{55} (1949), 961--962. \href{https://doi.org/10.1090/S0002-9904-1949-09320-5}{doi:10.1090/S0002-9904-1949-09320-5}.
+\bibitem{AP} Y. Shmalo, \emph{Area and perimeter laws for Potts lattice gauge theories at large $q$}, preprint (2026). \href{https://doi.org/10.5281/zenodo.25738375}{doi:10.5281/zenodo.25738375}. We use \href{https://github.com/yspennstate/potts-gauge-area-perimeter/tree/37e5b87d27bad07c082428ac20bb892a7f00894a}{revision \texttt{37e5b87}}, Sections 2, 4 and 7.
+\bibitem{Periods} Y. Shmalo, \emph{Arithmetic periods in the density jump at the Potts gauge transition}, preprint, 2026. \url{https://github.com/yspennstate/potts-gauge-arithmetic-periods}.
+\bibitem{Framework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MB} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \href{https://doi.org/10.5281/zenodo.24156239}{doi:10.5281/zenodo.24156239}. \href{https://github.com/yspennstate/math-brain-public}{Public project repository}.
+\end{thebibliography}
+\section*{Table of notation}
+\small\label{sec:notation}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.195\textwidth}>{\raggedright\arraybackslash}p{.495\textwidth}ll@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+$d,k,q$ & Lattice dimension, interaction degree and number of states & \mbox{\hyperref[sec:results]{\ref*{sec:results}}} & \mbox{\hyperref[n:model]{p.~\pageref*{n:model}}}\\
+$\sigma,\mathrm d\sigma$ & Spin field and coboundary & \mbox{\hyperref[sec:results]{\ref*{sec:results}}} & \mbox{\hyperref[n:model]{p.~\pageref*{n:model}}}\\
+$\beta$ & Inverse temperature & \mbox{\hyperref[sec:results]{\ref*{sec:results}}} & \mbox{\hyperref[n:model]{p.~\pageref*{n:model}}}\\
+$\beta_c$ & Transition point & \mbox{\hyperref[sec:results]{\ref*{sec:results}}} & \mbox{\hyperref[n:critical]{p.~\pageref*{n:critical}}}\\
+$a,b,\beta_0$ & Dimension fractions and independent-cell approximation & \mbox{\hyperref[sec:results]{\ref*{sec:results}}} & \mbox{\hyperref[n:ab]{p.~\pageref*{n:ab}}}\\
+$j,h_j,J$ & Dimension, exponent and larger dimension & \mbox{\hyperref[sec:results]{\ref*{sec:results}}} & \mbox{\hyperref[n:power]{p.~\pageref*{n:power}}}\\
+$\sgn$ & Sign of a real number & \mbox{\hyperref[sec:results]{\ref*{sec:results}}} & \mbox{\hyperref[n:sign]{p.~\pageref*{n:sign}}}\\
+$L,c_\ell$ & Truncation order and periodic coefficients & \mbox{\hyperref[sec:results]{\ref*{sec:results}}} & \mbox{\hyperref[n:coeff]{p.~\pageref*{n:coeff}}}\\
+$B,r,D$ & Finite cell set, boundary rank and defect & \mbox{\hyperref[sec:rank]{\ref*{sec:rank}}} & \mbox{\hyperref[n:defect]{p.~\pageref*{n:defect}}}\\
+$V,E,P_i$ & Vertex and edge counts and occupied axis lines & \mbox{\hyperref[sec:rank]{\ref*{sec:rank}}} & \mbox{\hyperref[n:graph]{p.~\pageref*{n:graph}}}\\
+$K_s,L_s,P$ & Horizontal layer, vertical slice and projected set & \mbox{\hyperref[sec:rank]{\ref*{sec:rank}}} & \mbox{\hyperref[n:layers]{p.~\pageref*{n:layers}}}\\
+$t,t_c,\delta,x$ & Log activity, critical value, shift and $q^{-1/d}$ & \mbox{\hyperref[sec:local]{\ref*{sec:local}}} & \mbox{\hyperref[n:shift]{p.~\pageref*{n:shift}}}\\
+$\theta$ & Probability of an open cell & \mbox{\hyperref[sec:local]{\ref*{sec:local}}} & \mbox{\hyperref[n:shift]{p.~\pageref*{n:shift}}}\\
+$u,y,z,\rho$ & Distance from transition, its exponential, phase shift and rare density & \mbox{\hyperref[sec:local]{\ref*{sec:local}}} & \mbox{\hyperref[n:phase]{p.~\pageref*{n:phase}}}\\
+$\lambda,W(B),\im$ & Activity, weight and matrix image & \mbox{\hyperref[sec:local]{\ref*{sec:local}}} & \mbox{\hyperref[n:weight]{p.~\pageref*{n:weight}}}\\
+$H_f$ & Order of the marked column modulo the remaining span & \mbox{\hyperref[sec:local]{\ref*{sec:local}}} & \mbox{\hyperref[n:order]{p.~\pageref*{n:order}}}\\
+$V_R,\rho_R$ & Finite neighborhood and marked probability & \mbox{\hyperref[sec:local]{\ref*{sec:local}}} & \mbox{\hyperref[n:ball]{p.~\pageref*{n:ball}}}\\
+$s_i,g_B$ & Smith factors and product of their gcds with $q$ & \mbox{\hyperref[sec:local]{\ref*{sec:local}}} & \mbox{\hyperref[n:smith]{p.~\pageref*{n:smith}}}\\
+$p_0$ & Independent rare-cell probability & \mbox{\hyperref[sec:correction]{\ref*{sec:correction}}} & \mbox{\hyperref[n:base]{p.~\pageref*{n:base}}}\\
+$v_c,E$ & Critical activity and integrated excess difference & \mbox{\hyperref[sec:correction]{\ref*{sec:correction}}} & \mbox{\hyperref[n:excess]{p.~\pageref*{n:excess}}}\\
+$l_i(B)$ & Length of the bounding box in direction $i$ & \mbox{\hyperref[sec:series]{\ref*{sec:series}}} & \mbox{\hyperref[n:span]{p.~\pageref*{n:span}}}\\
+$w,Z_R,P_{j,R}$ & Expansion variable, partition sum and marked ratio & \mbox{\hyperref[sec:series]{\ref*{sec:series}}} & \mbox{\hyperref[n:poly]{p.~\pageref*{n:poly}}}\\
+$F_{j,R},G_R$ & Integrated ratio and difference of the two phases & \mbox{\hyperref[sec:series]{\ref*{sec:series}}} & \mbox{\hyperref[n:integral]{p.~\pageref*{n:integral}}}\\
+$P,B_*,\tau$ & Counting exponent, disk exponent and truncation exponent & \mbox{\hyperref[sec:uniform]{\ref*{sec:uniform}}} & \mbox{\hyperref[n:uniform]{p.~\pageref*{n:uniform}}}\\
+$C_i,V_i'$ & Chains and vertical subgroup & \mbox{\hyperref[sec:uniform]{\ref*{sec:uniform}}} & \mbox{\hyperref[n:chains]{p.~\pageref*{n:chains}}}\\
+$U$ & Free quotient of the chains & \mbox{\hyperref[sec:uniform]{\ref*{sec:uniform}}} & \mbox{\hyperref[n:quotient]{p.~\pageref*{n:quotient}}}\\
+\bottomrule
+\end{longtable}
+\end{document}
