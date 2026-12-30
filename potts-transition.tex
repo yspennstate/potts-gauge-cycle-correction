@@ -140,7 +140,7 @@ If $B$ is nonempty then $D_{d,j}(B)\ge d-j$. If $B$ is dependent then $j<d$ and
 Equality in \eqref{eq:extreme} holds precisely when $B$ consists of all the $j$-faces of one unit $(j+1)$-cube.
 \end{proposition}
 
-The idea is to count columns parallel to an axis before projecting along it. For a dependence the upper and lower layers each contain a cycle. They impose two additional rank costs.
+We count columns parallel to an axis before projecting along it. For $j\ge2$, each active vertical slice carries a cycle, and cancellation forces horizontal cells at both extremes.
 \begin{proof}
 Fix an axis $i$. Call a cell vertical if it uses that direction. The $n_i$ vertical columns are independent. Indeed, on rows omitting $i$ their boundary is a successive difference along each line of translates. A finitely supported constant on such a line vanishes. This proves independence also when $j=d$.
 
@@ -457,7 +457,7 @@ The torsion of $C_{j-1}/\partial C_j$ has order $\prod s_i$. It injects into the
 \[
  C_{j-1}/(V_{j-1}'+\partial C_j).
 \]
-Indeed its kernel is the image of $V_{j-1}'$ in $C_{j-1}/\partial C_j$. This image is isomorphic to $V_{j-1}'$ because $V_{j-1}'\cap\partial C_j=0$. Here we use that $\partial^2=0$ and the boundary is injective on vertical chains by finite differences.
+The kernel of the quotient map on the full groups is the image of $V_{j-1}'$ in $C_{j-1}/\partial C_j$. This image is isomorphic to $V_{j-1}'$ because $V_{j-1}'\cap\partial C_j=0$. Here we use that $\partial^2=0$ and the boundary is injective on vertical chains by finite differences. The kernel is therefore free and meets the torsion subgroup trivially.
 
 \leavevmode\phantomsection\label{n:quotient}Now first form the free group
 \[
